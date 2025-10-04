@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Mensagem 🍒🐱</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    overflow: hidden;
+    color: #ff1b1b;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    padding: 10px;
+    position: relative;
+  }
+
+  /* Botão "oi" no topo */
+  #startBtn {
+    margin-top: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 26px;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+  }
+
+  #textBox {
+    margin-top: 18vh;
+    width: 88%;
+    height: 70vh;
+    overflow-y: auto;
+    color: #ff1b1b;
+    font-size: 18px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    z-index: 3;
+    position: relative;
+  }
+
+  /* Fundo com cerejinhas e gatinhos */
+  .emoji-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .emoji {
+    position: absolute;
+    font-size: 42px;
+    opacity: 0.3;
+    animation: floatUp linear forwards;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(110vh) scale(0.8);
+      opacity: 0;
+    }
+    10% { opacity: 0.35; }
+    100% {
+      transform: translateY(-10vh) scale(1);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #textBox { font-size: 16px; }
+    #startBtn { font-size: 16px; padding: 8px 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <button id="startBtn">oi</button>
+    <div id="textBox"></div>
+    <div class="emoji-layer" id="emojiLayer"></div>
+  </div>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const textBox = document.getElementById('textBox');
+const emojiLayer = document.getElementById('emojiLayer');
+
+const fullText = `Aparentemente as trombetas tocaram, mas não se engane... o apocalipse não chegou. Foi anunciado o som da marcha fúnebre porque parece que a maior parte das coisas não tem mais a graça que deveria ter ao te olhar. Afinal, percebo que seus olhos são como a porta dessa ausência de graça, que me convida a entrar e esquecer a dura realidade em formato de risos singelos e bobos ao te olhar. E se os olhos são o espelho da alma, seu corpo é como um templo de uma beleza sem escalas e seria até um crime se você não desenhada a mão ou a barro, não como uma homenagem mas como uma lembrança de que existiu alguém que seria digna de escritas literárias.
+
+E a verdade? É que eu tenho vontade de te escrever todos os dias. Bom, louco da minha parte mas eu lembro da primeira vez que você sorriu pra mim. Seu rosto parecia mais brilhante do que já é, até mais que o sol e não era por minha causa. Era simplesmente você, afinal de contas. E isso é um encanto, eu me encanto tanto em quem você é que a possibilidade de te ver triste, te lhe ver sobrecarregada e preocupada soa como um pesadelo de perseguição e não sair mais do canto. Mesmo que eu só te observe de longe e absolutamente nada seja concreto, eu transformo esse nada em uma arte. E a possibilidade de te admirar é até bom demais pra ser verdade. Um criador artístico tira inspirações de vários lugares, e como eu estou começando a ir pra esse ramo, acho que vou começar pelo seu coração.
+
+Afinal, porque não lembrar dos seus risos diários em meio a tanta injustiça que lhe fazem? Diante de todas as carinhas tristes e os beicinhos que se moldam no seu rosto depois de ser feito algo que não era merecido ser feito contra você, até mesmo das últimas noites que te ocorreram que viraram um verdadeiro teste contra a sua sanidade. Estar ao seu lado em todos os momentos, mesmo que em pensamentos é algo que não se troca por dinheiro. Vejo o quanto você cresce de importância a cada dia que se passa e mesmo que mal lhe falem isso, mal vejam o quanto você dá o seu melhor no dia a dia e não há prazer maior do que ver você feliz, assim como você está um pouco melhor por causa das sas vitâminas e isso me enche de uma alegria tremenda, ver você um pouco mais sorridente e mais livre dos cansaços. E mesmo com meus traumas diários e dificuldades que você não vê tanto, eu me prosto o papel de ser na horas vagas o guardião que ousa em saber se você está bem e me preocupar até quando você tá parecendo um tomate por alergia, ou catarruda como um musgo. Ou até quando os outros tentam te chatear um pouco, mas quero que você se lembre que você pode contar comigo pro o que for, afinal você é algo importante pra mim e eu zelo por você sempre. Afinal, como Dostoviévski uma vez disse, existe todo tipo de encontro nessa vida, alguns deles com pessoas que nos despertam atneção assim que colocamos os olhos nelas, sem que esja preciso dizer qualquer coisa. E assim você tem minha atenção sempre, em seus mínimos detalhes e sempre meu acolhimento quando mais ninguém quer lhe acolher. E assim sempre será.`;
+
+const audio = new Audio('msc.mp3');
+audio.loop = false;
+
+let i = 0;
+let typingSpeed = 85; // velocidade de digitação ajustada
+let isTyping = false;
+
+// Função de digitação
+function typeWriter() {
+  if (i < fullText.length) {
+    textBox.textContent += fullText.charAt(i);
+    i++;
+    textBox.scrollTop = textBox.scrollHeight;
+    setTimeout(typeWriter, typingSpeed);
+  } else {
+    isTyping = false;
+  }
+}
+
+// Cria emojis flutuando
+function createEmoji() {
+  const emojis = ['🍒', '🐱', '🐈', '🍒', '🐾'];
+  const e = document.createElement('div');
+  e.classList.add('emoji');
+  e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  e.style.left = Math.random() * 100 + '%';
+  e.style.animationDuration = (6 + Math.random() * 5) + 's';
+  e.style.fontSize = (34 + Math.random() * 28) + 'px';
+  e.style.opacity = 0.25 + Math.random() * 0.3;
+  emojiLayer.appendChild(e);
+  setTimeout(() => e.remove(), 11000);
+}
+
+// Loop de emojis
+function startEmojis() {
+  for (let i = 0; i < 15; i++) setTimeout(createEmoji, i * 300);
+  setInterval(createEmoji, 500);
+}
+
+// Iniciar tudo
+startBtn.addEventListener('click', () => {
+  if (isTyping) return;
+  isTyping = true;
+  startBtn.style.display = 'none';
+  textBox.textContent = '';
+  audio.play().catch(() => {});
+  startEmojis();
+  typeWriter();
+});
+</script>
+</body>
+</html>
